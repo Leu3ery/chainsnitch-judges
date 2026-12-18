@@ -274,8 +274,8 @@ async def test_ronin_e2e_api_sse_steering_osint_citations_dossier_and_reload(tmp
             assert h["labels_count"] > 500
 
             presets = (await client.get("/api/presets")).json()
-            assert len(presets) == 3
-            assert {p["chain"] for p in presets} == {1, 43114}
+            assert [p["id"] for p in presets] == ["thorchain-eth-btc"]
+            assert presets[0]["chain"] == 1
 
             # 2. Reject malformed seed hash before creating a case
             bad = await client.post("/api/cases", json={"chain": 1, "tx_hash": "0x" + "1" * 42})

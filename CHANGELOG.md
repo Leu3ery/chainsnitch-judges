@@ -63,3 +63,7 @@ Planning on 2026-12-18 went through a strategy playbook (`716cea5`), a Python-le
 ## Judges' release
 
 Combined the backend from jjsnot/ChainSnitch at 74890b8 with the Next.js investigation workspace. Added Docker Compose deployment, a judge walkthrough, and per-case model key isolation. Verified 50 backend tests, two frontend tests and TypeScript checks.
+
+## THORChain live demo
+
+Use one live ETH-to-BTC investigation on the start screen. The presets endpoint now returns only THORChain. All three recordings and cache-warming cases remain available. Verified the preset ID and chain in the API suite, ran 50 backend and two frontend tests, and checked TypeScript.

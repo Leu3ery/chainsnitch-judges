@@ -13,7 +13,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from backend.api.app import PRESET_CASES
+from backend.api.app import REFERENCE_CASES
 from backend.config import get_settings
 from backend.forensics.cache import CachedHttpClient
 from backend.forensics.evidence import evm_address, evm_tx_hash
@@ -42,7 +42,7 @@ async def warm_presets() -> None:
 
     try:
         print("=== 1. Ronin Bridge Exploit (Ethereum, chain 1) ===")
-        ronin_seed = PRESET_CASES[0].tx_hash
+        ronin_seed = REFERENCE_CASES[0].tx_hash
         seed_items = await routescan.inspect_tx(1, ronin_seed)
         for item in seed_items:
             t = item.transfer
@@ -93,7 +93,7 @@ async def warm_presets() -> None:
                 )
 
         print("\n=== 2. Stars Arena Exploit (Avalanche C-Chain, chain 43114) ===")
-        stars_seed = PRESET_CASES[1].tx_hash
+        stars_seed = REFERENCE_CASES[1].tx_hash
         stars_items = await routescan.inspect_tx(43114, stars_seed)
         print(f"  Movements found: {len(stars_items)}")
         if stars_items:
@@ -106,7 +106,7 @@ async def warm_presets() -> None:
             )
 
         print("\n=== 3. THORChain Cross-Chain Swap (Ethereum -> Bitcoin) ===")
-        swap_seed = PRESET_CASES[2].tx_hash
+        swap_seed = REFERENCE_CASES[2].tx_hash
         swap_res = await thorchain.check_eth_to_btc_swap(swap_seed)
         print(f"  Status: {swap_res.status} — {swap_res.reason}")
         if swap_res.swap:

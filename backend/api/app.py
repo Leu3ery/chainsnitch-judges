@@ -41,7 +41,7 @@ from backend.models import (
 
 _SAFE_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
 
-PRESET_CASES: list[PresetCase] = [
+REFERENCE_CASES: list[PresetCase] = [
     PresetCase(
         id="ronin-eth",
         title="Ronin Bridge Exploit",
@@ -71,7 +71,7 @@ PRESET_CASES: list[PresetCase] = [
     PresetCase(
         id="thorchain-eth-btc",
         title="THORChain Cross-Chain Swap",
-        subtitle="Ethereum → Bitcoin · Verify 0.069 ETH swap to confirmed 221,535 sat BTC output",
+        subtitle="Trace 0.069 ETH from Ethereum to Bitcoin",
         chain=1,
         tx_hash="0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
         default_goal=(
@@ -274,7 +274,7 @@ def create_app(
 
     @app.get("/api/presets", response_model=list[PresetCase])
     async def presets() -> list[PresetCase]:
-        return PRESET_CASES
+        return [case for case in REFERENCE_CASES if case.id == "thorchain-eth-btc"]
 
     @app.post("/api/cases", response_model=CaseCreated, status_code=201)
     async def create_case(body: CreateCase, x_xai_key: str = Header(default="")) -> CaseCreated:

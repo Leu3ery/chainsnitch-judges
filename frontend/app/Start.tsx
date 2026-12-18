@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChevronRight, History, RefreshCw, PlayCircle, Plus } from 'lucide-react'
+import { ArrowRight, ChevronRight, History, ArrowRightLeft, RefreshCw, PlayCircle, Plus } from 'lucide-react'
 import type { CaseSummary, CreateCase, HealthResponse, PresetCase, ReplayInfo } from '../contract/types'
 import { api } from './client'
 import { chainName, short, human } from './state'
@@ -14,7 +14,7 @@ export function Brand() {
 }
 
 export default function Start({ history }: { history: boolean }) {
-  const [presets, setPresets] = useState<PresetCase[]>([])
+  const [demo, setDemo] = useState<PresetCase>()
   const [replays, setReplays] = useState<ReplayInfo[]>([])
   const [cases, setCases] = useState<CaseSummary[]>()
   const [health, setHealth] = useState<HealthResponse>()
@@ -37,7 +37,7 @@ export default function Start({ history }: { history: boolean }) {
     load<HealthResponse>('health', setHealth)
     load<ReplayInfo[]>('replays', setReplays)
     if (history) load<CaseSummary[]>('cases', setCases)
-    else load<PresetCase[]>('presets', setPresets)
+    else load<PresetCase[]>('presets', (items) => setDemo(items.find((p) => p.id === 'thorchain-eth-btc')))
     return () => controller.abort()
   }, [retry, history])
   async function start(data: CreateCase) {
@@ -150,23 +150,21 @@ export default function Start({ history }: { history: boolean }) {
                 <ArrowRight />
               </button>
             </form>
-            {presets.length > 0 && (
+            {demo && (
               <>
-                <h3>Live presets</h3>
+                <h3>Live demo</h3>
                 <div className="list">
-                  {presets.map((p) => (
-                    <button
-                      key={p.id}
-                      disabled={disabled}
-                      onClick={() => start({ chain: p.chain, tx_hash: p.tx_hash, goal: p.default_goal })}
-                    >
-                      <span>
-                        {p.title}
-                        <small>{p.subtitle}</small>
-                      </span>
-                      <ArrowRight className="push" />
-                    </button>
-                  ))}
+                  <button
+                    disabled={disabled}
+                    onClick={() => start({ chain: demo.chain, tx_hash: demo.tx_hash, goal: demo.default_goal })}
+                  >
+                    <ArrowRightLeft />
+                    <span>
+                      {demo.title}
+                      <small>{demo.subtitle}</small>
+                    </span>
+                    <ArrowRight className="push" />
+                  </button>
                 </div>
               </>
             )}

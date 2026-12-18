@@ -17,7 +17,9 @@ Try the [recorded Ronin investigation](https://chainsnitchmain.leuzery.online/#r
 
 Built for Grok Build Hackathon Vienna, December 2026.
 
-## Reference cases (built-in 1-click presets)
+## Reference cases
+
+Choose **Live demo → THORChain Cross-Chain Swap** to run a fresh ETH-to-BTC investigation. All three cases are available under **Recorded runs**.
 
 1. **Ronin exploit (Ethereum):**
    - [Transaction 1](https://etherscan.io/tx/0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715): the OFAC-sanctioned Ronin Bridge Exploiter sends 500 ETH to `0x9fae…533f`, which held **0 wei** before. Solid `fact` edge.

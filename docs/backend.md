@@ -135,7 +135,9 @@ Three verified live runs recorded with `x-ai/grok-4.7` ship in `recordings/`:
 - `recordings/stars_arena.json` — 40 events, 22/22 verified citations (`0` bad), maps all 12 exploit transfers + same-day 266,000 AVAX drain + CertiK/SlowMist postmortem OSINT.
 - `recordings/thorchain_swap.json` — 18 events, 3/3 verified citations (`0` bad), verifies ETH → BTC cross-chain swap on Midgard + Mempool.space.
 
-## Reference cases (built-in 1-click presets via `GET /api/presets`)
+## Reference cases
+
+`GET /api/presets` exposes the THORChain swap as the live demo. The cache warmer and recordings cover all three reference cases.
 
 | Preset | Chain | Seed tx | Expected forensic outcome |
 |---|---|---|---|
