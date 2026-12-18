@@ -1,14 +1,21 @@
 # ChainSnitch
 
-**An AI investigator for stolen crypto.** Paste a transaction hash. A hybrid Grok agent follows the money across addresses and chains, enriches leads with live web & X (Twitter) intelligence, draws what it finds on a live graph and writes a report in which every claim links back to the original record. The investigator watches live, clicks a node to redirect the agent, and opens any edge to see the raw source.
+Trace stolen crypto with Grok. Follow transfers on a live graph, inspect the evidence behind each link, and export a cited investigation report.
+
+**[Launch ChainSnitch](https://chainsnitchmain.leuzery.online)** · [Watch the Ronin replay](https://chainsnitchmain.leuzery.online/#replay/ronin) · [Run locally](#quickstart-backend)
+
+[![ChainSnitch tracing the Ronin exploit. Solid green lines show the 500 ETH and 5 ETH transfers. A dashed orange line marks the 750 ETH mixed-funds hypothesis.](docs/screenshots/cs-graph.png)](https://chainsnitchmain.leuzery.online/#replay/ronin)
+
+## From transfer to report
+
+| Inspect the source | Review the findings |
+| --- | --- |
+| [![Evidence EV-01 showing the 500 ETH transaction hash, block and addresses](docs/screenshots/cs-evidence.png)](docs/screenshots/cs-evidence.png) | [![Grok report with citations to the Ronin transaction records](docs/screenshots/cs-report.png)](docs/screenshots/cs-report.png) |
+| Select a transfer to see its transaction hash, block and exact amount. | Open a citation to verify the claim against the original record. |
+
+Try the [recorded Ronin investigation](https://chainsnitchmain.leuzery.online/#replay/ronin) without an API key. Compare the first 500 ETH deposit with the later 750 ETH deposit. The recipient already held funds when the second deposit arrived, so the graph marks the attribution as a hypothesis.
 
 Built for Grok Build Hackathon Vienna, December 2026.
-
-## Try the investigation
-
-Open [ChainSnitch](https://chainsnitchmain.leuzery.online) to start a live case from an EVM address or transaction hash. For a two-minute walkthrough, open the [recorded Ronin investigation](https://chainsnitchmain.leuzery.online/#replay/ronin). Select a transfer to inspect its evidence and compare the 500 ETH transfer with the later mixed-funds deposit. Recordings run without a model key.
-
-The Next.js client renders a React Flow graph and an agent log. FastAPI streams case events over SSE and stores the evidence and case history. Live cases use the model credentials configured on the server.
 
 ## Reference cases (built-in 1-click presets)
 
