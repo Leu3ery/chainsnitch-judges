@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - cases:/app/data
+  web:
+    build: frontend
+    environment:
+      CHAINSNITCH_API: http://api:8000
+    depends_on: [api]
+    restart: unless-stopped
+    networks: [default, dokploy-network]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dokploy-network
+      traefik.http.routers.chainsnitchmain.rule: Host(`chainsnitchmain.leuzery.online`)
+      traefik.http.routers.chainsnitchmain.entrypoints: websecure
+      traefik.http.routers.chainsnitchmain.tls.certresolver: letsencrypt
+      traefik.http.services.chainsnitchmain.loadbalancer.server.port: "3000"
+volumes:
+  cases:
+networks:
+  dokploy-network:
+    external: true

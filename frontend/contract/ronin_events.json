@@ -1,0 +1,607 @@
+[
+  {
+    "seq": 1,
+    "t_ms": 0,
+    "case_id": "ronin-demo",
+    "type": "case_started",
+    "data": {
+      "chain": 1,
+      "seed": {
+        "tx_hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715"
+      },
+      "goal": "Follow the 500 ETH from this transaction and tell me where it went.",
+      "model": "grok",
+      "mode": "replay"
+    }
+  },
+  {
+    "seq": 2,
+    "t_ms": 600,
+    "case_id": "ronin-demo",
+    "type": "thought",
+    "data": {
+      "step": 1,
+      "text": "Start with the seed transaction: who sent it, who received it, and what the recipient held before it arrived."
+    }
+  },
+  {
+    "seq": 3,
+    "t_ms": 900,
+    "case_id": "ronin-demo",
+    "type": "tool_call",
+    "data": {
+      "step": 1,
+      "call_id": "c1",
+      "tool": "inspect_tx",
+      "args": {
+        "chain": 1,
+        "tx_hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715"
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "t_ms": 2100,
+    "case_id": "ronin-demo",
+    "type": "evidence",
+    "data": {
+      "ev_id": "EV-01",
+      "kind": "transfer",
+      "chain": 1,
+      "title": "500 ETH 0x098b…2f96 → 0x9fae…533f",
+      "summary": {
+        "tx_hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715",
+        "block": 14472042,
+        "tx_index": 0,
+        "timestamp": "2022-03-28T02:36:18Z",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0x9fae13de16d34873246e48b514fc88581751533f",
+        "amount": "500 ETH",
+        "amount_wei": "500000000000000000000",
+        "recipient_opening_balance_wei": "0"
+      },
+      "sources": [
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715",
+          "fetched_at": "2026-12-18T13:22:48.871690+00:00",
+          "sha256": "eb4a3d874a8336a0eab27a13616fe119ce45f4eacf79cb166f2e1d5616a04280"
+        },
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=balancehistory&address=0x9fae13de16d34873246e48b514fc88581751533f&blockno=14472041",
+          "fetched_at": "2026-12-18T13:23:00.122023+00:00",
+          "sha256": "098a45cc9d86d97bd3bc5ca832e0af46803365fcc2de3d13b8f9d4369fbce1ce"
+        }
+      ],
+      "raw": {
+        "transaction": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "type": "0x0",
+            "chainId": "0x1",
+            "nonce": "0xb",
+            "gasPrice": "0x746a528800",
+            "gas": "0x55f0",
+            "to": "0x9fae13de16d34873246e48b514fc88581751533f",
+            "value": "0x1b1ae4d6e2ef500000",
+            "input": "0x",
+            "r": "0xc315c4b6e746220f68390f3e833fe7a65ef11358ddcfc8d1a2e7f5a062623a36",
+            "s": "0x717f44a0fb6c3ab91f5db501114930c6434325b24eae2add75a75e7e83cba386",
+            "v": "0x25",
+            "hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715",
+            "blockHash": "0xade0143a62ecf7285dc6b878b5a18f0d339b5eebbfc5893d9bbb54ae44da175a",
+            "blockNumber": "0xdcd36a",
+            "transactionIndex": "0x0",
+            "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "blockTimestamp": "0x62411f22"
+          }
+        },
+        "recipient_balance_before": {
+          "status": "1",
+          "message": "OK",
+          "result": "0"
+        }
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "t_ms": 2150,
+    "case_id": "ronin-demo",
+    "type": "tool_result",
+    "data": {
+      "step": 1,
+      "call_id": "c1",
+      "tool": "inspect_tx",
+      "ok": true,
+      "summary": "500 ETH from the Ronin Bridge Exploiter to 0x9fae…533f. Recipient balance before: 0 wei.",
+      "ev_ids": [
+        "EV-01"
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "t_ms": 2700,
+    "case_id": "ronin-demo",
+    "type": "thought",
+    "data": {
+      "step": 2,
+      "text": "The recipient was empty before this transfer, so every wei it holds right after came from the exploiter. That is an observed fact, not a guess. Drawing it."
+    }
+  },
+  {
+    "seq": 7,
+    "t_ms": 2900,
+    "case_id": "ronin-demo",
+    "type": "tool_call",
+    "data": {
+      "step": 2,
+      "call_id": "c2",
+      "tool": "update_graph",
+      "args": {
+        "ops": [
+          {
+            "op": "link",
+            "ev_id": "EV-01",
+            "kind": "fact"
+          },
+          {
+            "op": "node",
+            "node_id": "1:0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "role": "seed",
+            "status": "done"
+          },
+          {
+            "op": "node",
+            "node_id": "1:0x9fae13de16d34873246e48b514fc88581751533f",
+            "role": "suspect",
+            "note": "Empty before EV-01. Holds 500 ETH of exploit proceeds."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "t_ms": 3000,
+    "case_id": "ronin-demo",
+    "type": "graph_patch",
+    "data": {
+      "step": 2,
+      "actor": "agent",
+      "ops": [
+        {
+          "op": "upsert_node",
+          "node": {
+            "id": "1:0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "chain": 1,
+            "address": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "label": "Ronin Bridge Exploiter",
+            "label_source": "Etherscan public label + OFAC SDN",
+            "label_tags": ["ofac-sanctioned"],
+            "role": "seed",
+            "status": "done"
+          }
+        },
+        {
+          "op": "upsert_node",
+          "node": {
+            "id": "1:0x9fae13de16d34873246e48b514fc88581751533f",
+            "chain": 1,
+            "address": "0x9fae13de16d34873246e48b514fc88581751533f",
+            "role": "suspect",
+            "status": "open",
+            "note": "Empty before EV-01. Holds 500 ETH of exploit proceeds."
+          }
+        },
+        {
+          "op": "upsert_edge",
+          "edge": {
+            "id": "EV-01",
+            "from": "1:0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "to": "1:0x9fae13de16d34873246e48b514fc88581751533f",
+            "chain": 1,
+            "tx_hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715",
+            "block": 14472042,
+            "timestamp": "2022-03-28T02:36:18Z",
+            "asset": "ETH",
+            "amount_wei": "500000000000000000000",
+            "amount": "500 ETH",
+            "kind": "fact",
+            "ev_ids": [
+              "EV-01"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seq": 9,
+    "t_ms": 3050,
+    "case_id": "ronin-demo",
+    "type": "tool_result",
+    "data": {
+      "step": 2,
+      "call_id": "c2",
+      "tool": "update_graph",
+      "ok": true,
+      "summary": "2 nodes, 1 edge",
+      "ev_ids": []
+    }
+  },
+  {
+    "seq": 10,
+    "t_ms": 3800,
+    "case_id": "ronin-demo",
+    "type": "question",
+    "data": {
+      "question_id": "q1",
+      "text": "0x9fae…533f is the only open lead. Follow its outflows, or stop here?",
+      "options": [
+        "Deep Dive 0x9fae…533f",
+        "Stop"
+      ]
+    }
+  },
+  {
+    "seq": 11,
+    "t_ms": 6500,
+    "case_id": "ronin-demo",
+    "type": "steer",
+    "data": {
+      "action": "answer",
+      "question_id": "q1",
+      "text": "Deep Dive 0x9fae…533f"
+    }
+  },
+  {
+    "seq": 12,
+    "t_ms": 7100,
+    "case_id": "ronin-demo",
+    "type": "thought",
+    "data": {
+      "step": 3,
+      "text": "Investigator wants this branch. List the address's transfers in the blocks right after the seed, oldest first."
+    }
+  },
+  {
+    "seq": 13,
+    "t_ms": 7400,
+    "case_id": "ronin-demo",
+    "type": "tool_call",
+    "data": {
+      "step": 3,
+      "call_id": "c3",
+      "tool": "explore_address",
+      "args": {
+        "chain": 1,
+        "address": "0x9fae13de16d34873246e48b514fc88581751533f",
+        "direction": "both",
+        "from_block": 14472042,
+        "to_block": 14474042,
+        "limit": 10
+      }
+    }
+  },
+  {
+    "seq": 14,
+    "t_ms": 8900,
+    "case_id": "ronin-demo",
+    "type": "evidence",
+    "data": {
+      "ev_id": "EV-02",
+      "kind": "transfer",
+      "chain": 1,
+      "title": "5 ETH 0x9fae…533f → 0xbc77…d8c8",
+      "summary": {
+        "tx_hash": "0xc8330a1f61a513ae7d0e0fe825bf4d1ca50dcd1b3d6805e16a340696ff096f1c",
+        "block": 14472074,
+        "tx_index": 128,
+        "timestamp": "2022-03-28T02:42:34Z",
+        "from": "0x9fae13de16d34873246e48b514fc88581751533f",
+        "to": "0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+        "amount": "5 ETH",
+        "amount_wei": "5000000000000000000",
+        "recipient_opening_balance_wei": "0"
+      },
+      "sources": [
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0xc8330a1f61a513ae7d0e0fe825bf4d1ca50dcd1b3d6805e16a340696ff096f1c",
+          "fetched_at": "2026-12-18T13:23:09.281456+00:00",
+          "sha256": "152c156b6eb52b94f83d6051398e083450aadde1f754f308e8c2abca18d677c5"
+        },
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=balancehistory&address=0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8&blockno=14472073",
+          "fetched_at": "2026-12-18T13:26:53.790524+00:00",
+          "sha256": "098a45cc9d86d97bd3bc5ca832e0af46803365fcc2de3d13b8f9d4369fbce1ce"
+        }
+      ],
+      "raw": {
+        "transaction": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "type": "0x2",
+            "chainId": "0x1",
+            "nonce": "0x0",
+            "gas": "0x5208",
+            "maxFeePerGas": "0x9323b2184",
+            "maxPriorityFeePerGas": "0x59682f00",
+            "to": "0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+            "value": "0x4563918244f40000",
+            "accessList": [],
+            "input": "0x",
+            "r": "0xcf569195b448df4848721f14dba5536aa6ae1871b56b097c3e29c3bf9823782b",
+            "s": "0x17a58c62c187b3376015cd47e6a0e96a9b8273a7e5ba2eb4bef1b36cfe9773f9",
+            "yParity": "0x0",
+            "v": "0x0",
+            "hash": "0xc8330a1f61a513ae7d0e0fe825bf4d1ca50dcd1b3d6805e16a340696ff096f1c",
+            "blockHash": "0x5a07baaccf156af81358c7bb14c50d1ca6b3fc8ecbcf972e577226017ce65c3e",
+            "blockNumber": "0xdcd38a",
+            "transactionIndex": "0x80",
+            "from": "0x9fae13de16d34873246e48b514fc88581751533f",
+            "gasPrice": "0x6fba2f90a",
+            "blockTimestamp": "0x6241209a"
+          }
+        },
+        "recipient_balance_before": {
+          "status": "1",
+          "message": "OK",
+          "result": "0"
+        }
+      }
+    }
+  },
+  {
+    "seq": 15,
+    "t_ms": 9000,
+    "case_id": "ronin-demo",
+    "type": "evidence",
+    "data": {
+      "ev_id": "EV-03",
+      "kind": "transfer",
+      "chain": 1,
+      "title": "750 ETH 0x098b…2f96 → 0x9fae…533f",
+      "summary": {
+        "tx_hash": "0xb4a10ba6d65564b7c16301c160d6cc20c302930372bbc7b6ae8b6c7c00e6329b",
+        "block": 14473972,
+        "tx_index": 30,
+        "timestamp": "2022-03-28T09:46:49Z",
+        "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+        "to": "0x9fae13de16d34873246e48b514fc88581751533f",
+        "amount": "750 ETH",
+        "amount_wei": "750000000000000000000",
+        "recipient_opening_balance_wei": "32103411039000"
+      },
+      "sources": [
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0xb4a10ba6d65564b7c16301c160d6cc20c302930372bbc7b6ae8b6c7c00e6329b",
+          "fetched_at": "2026-12-18T13:26:54.564052+00:00",
+          "sha256": "fe8c838594438b0acf825f6b567206864f5fcbd913240c3ee4ab25dd66ef2857"
+        },
+        {
+          "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=balancehistory&address=0x9fae13de16d34873246e48b514fc88581751533f&blockno=14473971",
+          "fetched_at": "2026-12-18T13:26:54.239461+00:00",
+          "sha256": "64ee7efd3374873e3bc62c34344063729fe6379b5e3690b1f676486bbf3ddde8"
+        }
+      ],
+      "raw": {
+        "transaction": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "type": "0x2",
+            "chainId": "0x1",
+            "nonce": "0xe",
+            "gas": "0x5208",
+            "maxFeePerGas": "0x1bf08eb000",
+            "maxPriorityFeePerGas": "0x2540be400",
+            "to": "0x9fae13de16d34873246e48b514fc88581751533f",
+            "value": "0x28a857425466f80000",
+            "accessList": [],
+            "input": "0x",
+            "r": "0x844d5c0356696f322283a167e1ecfa0ef581bbc253478c3c51a79374c623999",
+            "s": "0x7e199e3caecf3378971324a669b191d5f04a7487bf28a08ae05e63875d653f09",
+            "yParity": "0x0",
+            "v": "0x0",
+            "hash": "0xb4a10ba6d65564b7c16301c160d6cc20c302930372bbc7b6ae8b6c7c00e6329b",
+            "blockHash": "0xb86ef1bf12941d29603101c2c43f3c646525fac890ee37bbcdc612e079b47d04",
+            "blockNumber": "0xdcdaf4",
+            "transactionIndex": "0x1e",
+            "from": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "gasPrice": "0x87d4b3e7a",
+            "blockTimestamp": "0x62418409"
+          }
+        },
+        "recipient_balance_before": {
+          "status": "1",
+          "message": "OK",
+          "result": "32103411039000"
+        }
+      }
+    }
+  },
+  {
+    "seq": 16,
+    "t_ms": 9050,
+    "case_id": "ronin-demo",
+    "type": "tool_result",
+    "data": {
+      "step": 3,
+      "call_id": "c3",
+      "tool": "explore_address",
+      "ok": true,
+      "summary": "Out: 5 ETH to 0xbc77…d8c8 (balance before 0 wei). In: 750 ETH from the exploiter while 0x9fae…533f still held 32,103,411,039,000 wei.",
+      "ev_ids": [
+        "EV-02",
+        "EV-03"
+      ]
+    }
+  },
+  {
+    "seq": 17,
+    "t_ms": 9700,
+    "case_id": "ronin-demo",
+    "type": "thought",
+    "data": {
+      "step": 4,
+      "text": "The 5 ETH went to an empty address: another observed fact. The 750 ETH is different. It landed on a non-zero balance, so later outflows from 0x9fae…533f mix old and new funds. I will draw it, but dashed, as mixed_funds."
+    }
+  },
+  {
+    "seq": 18,
+    "t_ms": 9900,
+    "case_id": "ronin-demo",
+    "type": "tool_call",
+    "data": {
+      "step": 4,
+      "call_id": "c4",
+      "tool": "update_graph",
+      "args": {
+        "ops": [
+          {
+            "op": "node",
+            "node_id": "1:0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+            "role": "hop",
+            "note": "Empty before EV-02."
+          },
+          {
+            "op": "link",
+            "ev_id": "EV-02",
+            "kind": "fact"
+          },
+          {
+            "op": "link",
+            "ev_id": "EV-03",
+            "kind": "hypothesis",
+            "reason": "mixed_funds",
+            "note": "Recipient already held 32,103,411,039,000 wei. Which coins leave next is an allocation choice, not an observation."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seq": 19,
+    "t_ms": 10000,
+    "case_id": "ronin-demo",
+    "type": "graph_patch",
+    "data": {
+      "step": 4,
+      "actor": "agent",
+      "ops": [
+        {
+          "op": "upsert_node",
+          "node": {
+            "id": "1:0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+            "chain": 1,
+            "address": "0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+            "role": "hop",
+            "status": "open",
+            "note": "Empty before EV-02."
+          }
+        },
+        {
+          "op": "upsert_edge",
+          "edge": {
+            "id": "EV-02",
+            "from": "1:0x9fae13de16d34873246e48b514fc88581751533f",
+            "to": "1:0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+            "chain": 1,
+            "tx_hash": "0xc8330a1f61a513ae7d0e0fe825bf4d1ca50dcd1b3d6805e16a340696ff096f1c",
+            "block": 14472074,
+            "timestamp": "2022-03-28T02:42:34Z",
+            "asset": "ETH",
+            "amount_wei": "5000000000000000000",
+            "amount": "5 ETH",
+            "kind": "fact",
+            "ev_ids": [
+              "EV-02"
+            ]
+          }
+        },
+        {
+          "op": "upsert_edge",
+          "edge": {
+            "id": "EV-03",
+            "from": "1:0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+            "to": "1:0x9fae13de16d34873246e48b514fc88581751533f",
+            "chain": 1,
+            "tx_hash": "0xb4a10ba6d65564b7c16301c160d6cc20c302930372bbc7b6ae8b6c7c00e6329b",
+            "block": 14473972,
+            "timestamp": "2022-03-28T09:46:49Z",
+            "asset": "ETH",
+            "amount_wei": "750000000000000000000",
+            "amount": "750 ETH",
+            "kind": "hypothesis",
+            "ev_ids": [
+              "EV-03"
+            ],
+            "reason": "mixed_funds",
+            "note": "Recipient already held 32,103,411,039,000 wei. Which coins leave next is an allocation choice, not an observation."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "seq": 20,
+    "t_ms": 10050,
+    "case_id": "ronin-demo",
+    "type": "tool_result",
+    "data": {
+      "step": 4,
+      "call_id": "c4",
+      "tool": "update_graph",
+      "ok": true,
+      "summary": "1 node, 2 edges",
+      "ev_ids": []
+    }
+  },
+  {
+    "seq": 21,
+    "t_ms": 10800,
+    "case_id": "ronin-demo",
+    "type": "thought",
+    "data": {
+      "step": 5,
+      "text": "Enough for a first report. Facts, one hypothesis, open questions."
+    }
+  },
+  {
+    "seq": 22,
+    "t_ms": 12500,
+    "case_id": "ronin-demo",
+    "type": "report",
+    "data": {
+      "markdown": "## Ronin exploit: first hops\n\n**Facts**\n- The Ronin Bridge Exploiter sent 500 ETH to `0x9fae…533f`, which held 0 wei before [EV-01].\n- `0x9fae…533f` sent 5 ETH to `0xbc77…d8c8`, which also held 0 wei before [EV-02].\n\n**Hypothesis**\n- The exploiter sent another 750 ETH to `0x9fae…533f` while it still held 32,103,411,039,000 wei [EV-03]. Later outflows from that address mix both deposits (`mixed_funds`).\n\n**Open questions**\n- Where did the remaining ETH on `0x9fae…533f` go after EV-03?\n- Who controls `0xbc77…d8c8`? No label found.\n",
+      "citations": [
+        {
+          "ev_id": "EV-01",
+          "ok": true
+        },
+        {
+          "ev_id": "EV-02",
+          "ok": true
+        },
+        {
+          "ev_id": "EV-03",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "seq": 23,
+    "t_ms": 12600,
+    "case_id": "ronin-demo",
+    "type": "case_finished",
+    "data": {
+      "status": "done",
+      "steps": 5,
+      "duration_ms": 12600
+    }
+  }
+]

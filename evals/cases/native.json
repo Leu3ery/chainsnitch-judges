@@ -1,0 +1,63 @@
+{
+  "hero": {
+    "chain": 1,
+    "tx_hash": "0x47798dbe0585d1c5635ecbd7b16d18ad5d81577f523e2ea42d87190bcbda0715",
+    "block": 14472042,
+    "internal_rows": 0,
+    "sender": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+    "recipient": "0x9fae13de16d34873246e48b514fc88581751533f",
+    "amount_wei": 500000000000000000000,
+    "kind": "ObservedFact"
+  },
+  "outgoing": {
+    "chain": 1,
+    "tx_hash": "0xc8330a1f61a513ae7d0e0fe825bf4d1ca50dcd1b3d6805e16a340696ff096f1c",
+    "block": 14472074,
+    "internal_rows": 0,
+    "sender": "0x9fae13de16d34873246e48b514fc88581751533f",
+    "recipient": "0xbc771fb7b6a8876d09fd2e3e2f17fbc91896d8c8",
+    "amount_wei": 5000000000000000000,
+    "kind": "ObservedFact"
+  },
+  "stars": {
+    "chain": 43114,
+    "tx_hash": "0x4f37ffecdad598f53b8d5a2d9df98e3c00fbda4328585eb9947a412b5fe17ac5",
+    "block": 36136406,
+    "internal_rows": 11,
+    "sender": "0xdd9afc0e3c43951659c8ebe7aef9ee40879863ea",
+    "recipient": "0xa2ebf3fcd757e9be1e58b643b6b5077d11b4ad7a",
+    "amount_wei": 266103972780000000000000,
+    "kind": "Hypothesis"
+  },
+  "ronin": {
+    "chain": 1,
+    "tx_hash": "0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7",
+    "block": 14442835,
+    "internal_rows": 2,
+    "sender": "0x1a2a1c938ce3ec39b6d47113c7955baa9dd454f2",
+    "recipient": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+    "amount_wei": 173600000000000000000000,
+    "kind": "Hypothesis"
+  },
+  "euler": {
+    "chain": 1,
+    "tx_hash": "0x298bde3f9e53f7a5d870f7f5d56ee2f5e41fa25e6eb5e74611ac97025405db55",
+    "block": 16818102,
+    "internal_rows": 1,
+    "sender": "0x036cec1a199234fc02f72d29e596a09440825f1c",
+    "recipient": "0xb66cd966670d962c227b3eaba30a872dbfb995db",
+    "amount_wei": 88752697459828535340019,
+    "kind": "Hypothesis"
+  },
+  "mixed": {
+    "chain": 1,
+    "tx_hash": "0xb4a10ba6d65564b7c16301c160d6cc20c302930372bbc7b6ae8b6c7c00e6329b",
+    "block": 14473972,
+    "internal_rows": 0,
+    "sender": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+    "recipient": "0x9fae13de16d34873246e48b514fc88581751533f",
+    "amount_wei": 750000000000000000000,
+    "kind": "Hypothesis",
+    "opening_wei": 32103411039000
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "swap": {
+    "chain": 1,
+    "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+    "amount_wei": 69000000000000000,
+    "btc_txid": "1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6",
+    "address": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+    "amount_sat": 221535,
+    "vout": 0,
+    "kind": "VerifiedSwap"
+  },
+  "incident": {
+    "chain": 1,
+    "tx_hash": "0xc32f009798e156ae01a1cdae46697a5ddeb0134391982790ef8cae0b1ac0bbeb",
+    "eth_addresses": ["0x82fc0d5150f3548027e971ec04c065f3c93154eb", "0xd477b69551f49c0519f9b18c55030676138890bd"],
+    "btc_address": "bc1ql4u94klk265lnfur2ujk9p6uh52f2a8jhf6f37",
+    "outcome": "unresolved",
+    "source": "https://blog.thorchain.org/thorchain-exploit-report-2"
+  }
+}

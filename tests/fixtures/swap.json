@@ -1,0 +1,64 @@
+{
+	"actions": [
+		{
+			"date": "1797595886515189777",
+			"height": "29149303",
+			"in": [
+				{
+					"address": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+					"coins": [
+						{
+							"amount": "6900000",
+							"asset": "ETH.ETH"
+						}
+					],
+					"txID": "D6C5FEE6EB90E6485CF672DB6E11ECCAA52BAD70F2C3CE11DBE7FED1B9862E3F"
+				}
+			],
+			"metadata": {
+				"swap": {
+					"affiliateAddress": "sto",
+					"affiliateFee": "0",
+					"inPriceUSD": "1429.950728863105",
+					"isStreamingSwap": false,
+					"liquidityFee": "44796591",
+					"memo": "=:b:bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr:219359:sto:0",
+					"networkFees": [
+						{
+							"amount": "959",
+							"asset": "BTC.BTC"
+						}
+					],
+					"outPriceUSD": "44698.13999751334",
+					"swapSlip": "20",
+					"swapTarget": "219359",
+					"txType": "swap"
+				}
+			},
+			"out": [
+				{
+					"address": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+					"coins": [
+						{
+							"amount": "221535",
+							"asset": "BTC.BTC"
+						}
+					],
+					"height": "29149306",
+					"txID": "1975EF8A785CC162F451A638F834DB43F5F0C67AAA5B3B1B728BDFC9FD5C26C6"
+				}
+			],
+			"pools": [
+				"ETH.ETH",
+				"BTC.BTC"
+			],
+			"status": "success",
+			"type": "swap"
+		}
+	],
+	"count": "1",
+	"meta": {
+		"nextPageToken": "291493039000000011",
+		"prevPageToken": "291493039000000011"
+	}
+}

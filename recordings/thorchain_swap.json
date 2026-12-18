@@ -1,0 +1,1111 @@
+{
+  "info": {
+    "name": "thorchain_swap",
+    "title": "THORChain Cross-Chain Swap (ETH -> BTC \u00b7 Grok 4.7)",
+    "chain": 1,
+    "seed_tx": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+    "recorded_at": "2026-12-18T16:28:55.587935+00:00",
+    "model": "grok-4.7",
+    "steps": 3
+  },
+  "events": [
+    {
+      "seq": 1,
+      "t_ms": 0,
+      "case_id": "live-thorchain_swap",
+      "type": "case_started",
+      "data": {
+        "chain": 1,
+        "seed": {
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f"
+        },
+        "goal": "Inspect this Ethereum transaction, draw the seed transfer (note the THORChain Router v4 label), run check_thorchain_swap to verify via Midgard and Mempool.space whether it completed an ETH -> BTC cross-chain swap, draw the verified cross-chain swap link onto the graph as a fact if verified, and finish with a concise cited report without pausing to ask questions.",
+        "model": "grok-4.7",
+        "mode": "replay"
+      }
+    },
+    {
+      "seq": 2,
+      "t_ms": 0,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_call",
+      "data": {
+        "step": 0,
+        "call_id": "seed_inspect",
+        "tool": "inspect_tx",
+        "args": {
+          "chain": 1,
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f"
+        },
+        "origin": "client"
+      }
+    },
+    {
+      "seq": 3,
+      "t_ms": 3,
+      "case_id": "live-thorchain_swap",
+      "type": "evidence",
+      "data": {
+        "ev_id": "EV-01",
+        "kind": "transfer",
+        "chain": 1,
+        "title": "0.069 ETH 0xc4f3\u20263445 \u2192 0xd37b\u20267146",
+        "summary": {
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+          "block": 26657150,
+          "tx_index": 74,
+          "timestamp": "2026-12-18T12:10:59Z",
+          "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+          "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+          "asset": "ETH",
+          "amount": "0.069 ETH",
+          "amount_wei": "69000000000000000",
+          "internal_row": null,
+          "recipient_opening_balance_wei": null
+        },
+        "sources": [
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.800478+00:00",
+            "sha256": "c1771824d19a28ecd55345f963954c7d58d190e9f4b45f646fbb5268cb0c75d9"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.809396+00:00",
+            "sha256": "f87cb9fba2775eeacbfbf9f4c6b193402a3459e9c199d153a41fb2e134b35dbb"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlistinternal&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:56.083457+00:00",
+            "sha256": "87031a223d1e839857d3efb1e786397e9dbb547403c65b6d46f1fbf691be3bf4"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlist&address=0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146&startblock=26657150&endblock=26657150&page=1&offset=2&sort=asc",
+            "fetched_at": "2026-12-18T15:49:56.354927+00:00",
+            "sha256": "88c28ea9fc3046d87653db5f525237a23f093d13daebaa6da6082bb3d2ba52ac"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlistinternal&address=0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146&startblock=26657150&endblock=26657150&page=1&offset=2&sort=asc",
+            "fetched_at": "2026-12-18T15:49:56.356661+00:00",
+            "sha256": "c6037348aa0b856681b9af35fa5ab723d607308cde9d35a1c54ac6078f5ab5d9"
+          }
+        ],
+        "raw": {
+          "transaction": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "type": "0x2",
+              "chainId": "0x1",
+              "nonce": "0x1be",
+              "gas": "0x1036b",
+              "maxFeePerGas": "0x802405c9",
+              "maxPriorityFeePerGas": "0x77359400",
+              "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "value": "0xf5232269808000",
+              "accessList": [],
+              "input": "0x44bc937b000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f523226980800000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25261f000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+              "r": "0x7ffd882875a177e1e6726e4984616ee20aaea8397b686b0926371d7d62ec4dde",
+              "s": "0x140b85664be3510840ff1f83277bc188e6014cab771bea28e9bec3ee100b3563",
+              "yParity": "0x0",
+              "v": "0x0",
+              "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+              "blockNumber": "0x196c17e",
+              "transactionIndex": "0x4a",
+              "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "gasPrice": "0x7cebece3",
+              "blockTimestamp": "0x6b2522d3"
+            }
+          },
+          "receipt": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "type": "0x2",
+              "status": "0x1",
+              "cumulativeGasUsed": "0x896187",
+              "logs": [
+                {
+                  "address": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                  "topics": [
+                    "0xef519b7eb82aaf6ac376a6df2d793843ebfd593de5f1a0601d3cc6ab49ebb395",
+                    "0x000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7",
+                    "0x0000000000000000000000000000000000000000000000000000000000000000"
+                  ],
+                  "data": "0x00000000000000000000000000000000000000000000000000f52322698080000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                  "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                  "blockNumber": "0x196c17e",
+                  "blockTimestamp": "0x6b2522d3",
+                  "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                  "transactionIndex": "0x4a",
+                  "logIndex": "0x78",
+                  "removed": false
+                }
+              ],
+              "logsBloom": "0x00000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000420000000000000000000800001000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000004000000000000400000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+              "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "transactionIndex": "0x4a",
+              "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+              "blockNumber": "0x196c17e",
+              "gasUsed": "0x991d",
+              "effectiveGasPrice": "0x7cebece3",
+              "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "contractAddress": null
+            }
+          },
+          "same_block_normal": {
+            "status": "1",
+            "message": "OK",
+            "result": [
+              {
+                "blockNumber": "26657150",
+                "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                "timeStamp": "1797595859",
+                "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                "nonce": "446",
+                "transactionIndex": "74",
+                "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+                "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "value": "69000000000000000",
+                "gas": "66411",
+                "gasPrice": "2095836387",
+                "input": "0x44bc937b000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f523226980800000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25261f000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                "methodId": "0x44bc937b",
+                "functionName": "depositWithExpiry(address vault, address asset, uint256 amount, string memo, uint256 expiration) payable",
+                "contractAddress": "",
+                "cumulativeGasUsed": "9003399",
+                "txreceipt_status": "1",
+                "gasUsed": "39197",
+                "confirmations": "1084",
+                "isError": "0"
+              },
+              {
+                "blockNumber": "26657150",
+                "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                "timeStamp": "1797595859",
+                "hash": "0x68d59b3b9d56eb48644a1df1192368971d51ae9e8dd686c1a0f480ed76ac69f3",
+                "nonce": "3690",
+                "transactionIndex": "273",
+                "from": "0x57091b363108f0c9155f95e2f0ab369ff5b89a0c",
+                "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "value": "0",
+                "gas": "99515",
+                "gasPrice": "95847313",
+                "input": "0x44bc937b000000000000000000000000fcce0e356a4bdf657c1a62c343bf965b039e517b000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000391a60b000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25252600000000000000000000000000000000000000000000000000000000000000335345435552452b3a74686f72317635796b747479643066793667613638646a65636567656b6d3464727a6a636779776533687600000000000000000000000000",
+                "methodId": "0x44bc937b",
+                "functionName": "depositWithExpiry(address vault, address asset, uint256 amount, string memo, uint256 expiration) payable",
+                "contractAddress": "",
+                "cumulativeGasUsed": "27240153",
+                "txreceipt_status": "1",
+                "gasUsed": "69156",
+                "confirmations": "1084",
+                "isError": "0"
+              }
+            ]
+          },
+          "same_block_internal": {
+            "status": "1",
+            "message": "OK",
+            "result": [
+              {
+                "blockNumber": "26657150",
+                "timeStamp": "1797595859",
+                "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                "from": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "to": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+                "value": "69000000000000000",
+                "contractAddress": "",
+                "input": "",
+                "type": "call",
+                "gasUsed": "0",
+                "gas": "2300",
+                "traceId": "1",
+                "isError": "0",
+                "errCode": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "t_ms": 3,
+      "case_id": "live-thorchain_swap",
+      "type": "evidence",
+      "data": {
+        "ev_id": "EV-02",
+        "kind": "transfer",
+        "chain": 1,
+        "title": "[internal] 0.069 ETH 0xd37b\u20267146 \u2192 0xb9b9\u20265dd7",
+        "summary": {
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+          "block": 26657150,
+          "tx_index": 74,
+          "timestamp": "2026-12-18T12:10:59Z",
+          "from": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+          "to": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+          "asset": "ETH",
+          "amount": "0.069 ETH",
+          "amount_wei": "69000000000000000",
+          "internal_row": 0,
+          "recipient_opening_balance_wei": null
+        },
+        "sources": [
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.800478+00:00",
+            "sha256": "c1771824d19a28ecd55345f963954c7d58d190e9f4b45f646fbb5268cb0c75d9"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.809396+00:00",
+            "sha256": "f87cb9fba2775eeacbfbf9f4c6b193402a3459e9c199d153a41fb2e134b35dbb"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlistinternal&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:56.083457+00:00",
+            "sha256": "87031a223d1e839857d3efb1e786397e9dbb547403c65b6d46f1fbf691be3bf4"
+          }
+        ],
+        "raw": {
+          "transaction": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "type": "0x2",
+              "chainId": "0x1",
+              "nonce": "0x1be",
+              "gas": "0x1036b",
+              "maxFeePerGas": "0x802405c9",
+              "maxPriorityFeePerGas": "0x77359400",
+              "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "value": "0xf5232269808000",
+              "accessList": [],
+              "input": "0x44bc937b000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f523226980800000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25261f000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+              "r": "0x7ffd882875a177e1e6726e4984616ee20aaea8397b686b0926371d7d62ec4dde",
+              "s": "0x140b85664be3510840ff1f83277bc188e6014cab771bea28e9bec3ee100b3563",
+              "yParity": "0x0",
+              "v": "0x0",
+              "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+              "blockNumber": "0x196c17e",
+              "transactionIndex": "0x4a",
+              "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "gasPrice": "0x7cebece3",
+              "blockTimestamp": "0x6b2522d3"
+            }
+          },
+          "receipt": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "type": "0x2",
+              "status": "0x1",
+              "cumulativeGasUsed": "0x896187",
+              "logs": [
+                {
+                  "address": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                  "topics": [
+                    "0xef519b7eb82aaf6ac376a6df2d793843ebfd593de5f1a0601d3cc6ab49ebb395",
+                    "0x000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7",
+                    "0x0000000000000000000000000000000000000000000000000000000000000000"
+                  ],
+                  "data": "0x00000000000000000000000000000000000000000000000000f52322698080000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                  "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                  "blockNumber": "0x196c17e",
+                  "blockTimestamp": "0x6b2522d3",
+                  "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                  "transactionIndex": "0x4a",
+                  "logIndex": "0x78",
+                  "removed": false
+                }
+              ],
+              "logsBloom": "0x00000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000420000000000000000000800001000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000004000000000000400000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+              "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "transactionIndex": "0x4a",
+              "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+              "blockNumber": "0x196c17e",
+              "gasUsed": "0x991d",
+              "effectiveGasPrice": "0x7cebece3",
+              "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "contractAddress": null
+            }
+          },
+          "internal_transfers": {
+            "status": "1",
+            "message": "OK",
+            "result": [
+              {
+                "blockNumber": "26657150",
+                "timeStamp": "1797595859",
+                "from": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "to": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+                "value": "69000000000000000",
+                "contractAddress": "",
+                "input": "",
+                "type": "call",
+                "gas": "2300",
+                "gasUsed": "0",
+                "isError": "0",
+                "errCode": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "t_ms": 3,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_result",
+      "data": {
+        "step": 0,
+        "call_id": "seed_inspect",
+        "tool": "inspect_tx",
+        "ok": true,
+        "summary": "2 native movements in 0xd6c5\u20262e3f (last: 0.069 ETH \u2192 0xb9b9\u20265dd7).",
+        "ev_ids": [
+          "EV-01",
+          "EV-02"
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "t_ms": 5003,
+      "case_id": "live-thorchain_swap",
+      "type": "thought",
+      "data": {
+        "step": 1,
+        "text": "I'll draw the seed transaction's verified native transfers first, including the labeled THORChain Router v4 hop, then check whether that ETH deposit completed a cross-chain swap."
+      }
+    },
+    {
+      "seq": 7,
+      "t_ms": 5004,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_call",
+      "data": {
+        "step": 1,
+        "call_id": "call-8bda13b1-3d09-4ba9-a87f-ad521f7eba04-0",
+        "tool": "update_graph",
+        "args": {
+          "ops": [
+            {
+              "op": "link",
+              "ev_id": "EV-01",
+              "kind": "hypothesis",
+              "reason": "unknown_balance",
+              "note": "Seed outer transfer into THORChain Router v4; recipient opening balance unknown"
+            },
+            {
+              "op": "link",
+              "ev_id": "EV-02",
+              "kind": "hypothesis",
+              "reason": "unknown_balance",
+              "note": "Internal forward of the same 0.069 ETH from THORChain Router v4; recipient opening balance unknown"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "role": "seed",
+              "status": "open",
+              "note": "Origin of the seed ETH deposit"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "role": "bridge",
+              "status": "open",
+              "note": "THORChain Router v4"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "role": "hop",
+              "status": "open",
+              "note": "Internal recipient of the router forward"
+            }
+          ]
+        },
+        "origin": "client"
+      }
+    },
+    {
+      "seq": 8,
+      "t_ms": 5005,
+      "case_id": "live-thorchain_swap",
+      "type": "graph_patch",
+      "data": {
+        "step": 1,
+        "actor": "agent",
+        "ops": [
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "chain": 1,
+              "address": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "role": "seed",
+              "status": "open",
+              "note": "Origin of the seed ETH deposit"
+            }
+          },
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "chain": 1,
+              "address": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "label": "THORChain Router v4",
+              "label_source": "https://etherscan.io/address/0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "label_tags": [
+                "bridge",
+                "cross-chain",
+                "graphsense-tagpack",
+                "thorchain"
+              ],
+              "role": "bridge",
+              "status": "open",
+              "note": "THORChain Router v4"
+            }
+          },
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "chain": 1,
+              "address": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "role": "hop",
+              "status": "open",
+              "note": "Internal recipient of the router forward"
+            }
+          },
+          {
+            "op": "upsert_edge",
+            "edge": {
+              "id": "EV-01",
+              "from": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "to": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "chain": 1,
+              "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "block": 26657150,
+              "timestamp": "2026-12-18T12:10:59Z",
+              "asset": "ETH",
+              "amount_wei": "69000000000000000",
+              "amount": "0.069 ETH",
+              "kind": "hypothesis",
+              "reason": "unknown_balance",
+              "ev_ids": [
+                "EV-01"
+              ],
+              "note": "Seed outer transfer into THORChain Router v4; recipient opening balance unknown"
+            }
+          },
+          {
+            "op": "upsert_edge",
+            "edge": {
+              "id": "EV-02",
+              "from": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "to": "1:0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "chain": 1,
+              "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "block": 26657150,
+              "timestamp": "2026-12-18T12:10:59Z",
+              "asset": "ETH",
+              "amount_wei": "69000000000000000",
+              "amount": "0.069 ETH",
+              "kind": "hypothesis",
+              "reason": "unknown_balance",
+              "ev_ids": [
+                "EV-02"
+              ],
+              "note": "Internal forward of the same 0.069 ETH from THORChain Router v4; recipient opening balance unknown"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "t_ms": 5005,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_result",
+      "data": {
+        "step": 1,
+        "call_id": "call-8bda13b1-3d09-4ba9-a87f-ad521f7eba04-0",
+        "tool": "update_graph",
+        "ok": true,
+        "summary": "3 nodes, 2 edges",
+        "ev_ids": []
+      }
+    },
+    {
+      "seq": 10,
+      "t_ms": 6082,
+      "case_id": "live-thorchain_swap",
+      "type": "thought",
+      "data": {
+        "step": 2,
+        "text": "The seed edges are on the graph. Next I\u2019ll verify whether this Ethereum deposit completed an ETH to BTC THORChain swap via Midgard and Mempool.space."
+      }
+    },
+    {
+      "seq": 11,
+      "t_ms": 6083,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_call",
+      "data": {
+        "step": 2,
+        "call_id": "call-52a88d8a-b063-4144-b2d9-26272c5726b8-1",
+        "tool": "check_thorchain_swap",
+        "args": {
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f"
+        },
+        "origin": "client"
+      }
+    },
+    {
+      "seq": 12,
+      "t_ms": 6089,
+      "case_id": "live-thorchain_swap",
+      "type": "evidence",
+      "data": {
+        "ev_id": "EV-03",
+        "kind": "swap",
+        "chain": 1,
+        "title": "THORChain Swap 0.069 ETH \u2192 221,535 sat 0xc4f3\u20263445 \u2192 bc1q2p\u20268hnr",
+        "summary": {
+          "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+          "btc_txid": "1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6",
+          "btc_vout": 0,
+          "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+          "to": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+          "inbound_amount": "0.069 ETH",
+          "inbound_amount_wei": "69000000000000000",
+          "outbound_amount_sat": "221535",
+          "outbound_amount": "221,535 sat",
+          "eth_block": 26657150,
+          "btc_block": 980670,
+          "timestamp": "2026-12-18T12:24:29Z"
+        },
+        "sources": [
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionByHash&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.800478+00:00",
+            "sha256": "c1771824d19a28ecd55345f963954c7d58d190e9f4b45f646fbb5268cb0c75d9"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:55.809396+00:00",
+            "sha256": "f87cb9fba2775eeacbfbf9f4c6b193402a3459e9c199d153a41fb2e134b35dbb"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlistinternal&txhash=0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+            "fetched_at": "2026-12-18T15:49:56.083457+00:00",
+            "sha256": "87031a223d1e839857d3efb1e786397e9dbb547403c65b6d46f1fbf691be3bf4"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlist&address=0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146&startblock=26657150&endblock=26657150&page=1&offset=2&sort=asc",
+            "fetched_at": "2026-12-18T15:49:56.354927+00:00",
+            "sha256": "88c28ea9fc3046d87653db5f525237a23f093d13daebaa6da6082bb3d2ba52ac"
+          },
+          {
+            "url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=account&action=txlistinternal&address=0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146&startblock=26657150&endblock=26657150&page=1&offset=2&sort=asc",
+            "fetched_at": "2026-12-18T15:49:56.356661+00:00",
+            "sha256": "c6037348aa0b856681b9af35fa5ab723d607308cde9d35a1c54ac6078f5ab5d9"
+          },
+          {
+            "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/actions?txid=D6C5FEE6EB90E6485CF672DB6E11ECCAA52BAD70F2C3CE11DBE7FED1B9862E3F",
+            "fetched_at": "2026-12-18T15:49:56.493862+00:00",
+            "sha256": "dd74a841468a69c7cb4eecd1e71bf853e99e53704f4a1cc9a8a4f63a59e6d38f"
+          },
+          {
+            "url": "https://mempool.space/api/tx/1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6",
+            "fetched_at": "2026-12-18T15:49:57.047570+00:00",
+            "sha256": "ca822a8e8a38640a926cdf87636a813549a11382ff00c5b2ae54ddab4878ed3d"
+          }
+        ],
+        "raw": {
+          "inbound_tx": {
+            "transaction": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "result": {
+                "type": "0x2",
+                "chainId": "0x1",
+                "nonce": "0x1be",
+                "gas": "0x1036b",
+                "maxFeePerGas": "0x802405c9",
+                "maxPriorityFeePerGas": "0x77359400",
+                "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "value": "0xf5232269808000",
+                "accessList": [],
+                "input": "0x44bc937b000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f523226980800000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25261f000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                "r": "0x7ffd882875a177e1e6726e4984616ee20aaea8397b686b0926371d7d62ec4dde",
+                "s": "0x140b85664be3510840ff1f83277bc188e6014cab771bea28e9bec3ee100b3563",
+                "yParity": "0x0",
+                "v": "0x0",
+                "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                "blockNumber": "0x196c17e",
+                "transactionIndex": "0x4a",
+                "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+                "gasPrice": "0x7cebece3",
+                "blockTimestamp": "0x6b2522d3"
+              }
+            },
+            "receipt": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "result": {
+                "type": "0x2",
+                "status": "0x1",
+                "cumulativeGasUsed": "0x896187",
+                "logs": [
+                  {
+                    "address": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                    "topics": [
+                      "0xef519b7eb82aaf6ac376a6df2d793843ebfd593de5f1a0601d3cc6ab49ebb395",
+                      "0x000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7",
+                      "0x0000000000000000000000000000000000000000000000000000000000000000"
+                    ],
+                    "data": "0x00000000000000000000000000000000000000000000000000f52322698080000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                    "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                    "blockNumber": "0x196c17e",
+                    "blockTimestamp": "0x6b2522d3",
+                    "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                    "transactionIndex": "0x4a",
+                    "logIndex": "0x78",
+                    "removed": false
+                  }
+                ],
+                "logsBloom": "0x00000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000420000000000000000000800001000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000004000000000000400000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+                "transactionHash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                "transactionIndex": "0x4a",
+                "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                "blockNumber": "0x196c17e",
+                "gasUsed": "0x991d",
+                "effectiveGasPrice": "0x7cebece3",
+                "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+                "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                "contractAddress": null
+              }
+            },
+            "same_block_normal": {
+              "status": "1",
+              "message": "OK",
+              "result": [
+                {
+                  "blockNumber": "26657150",
+                  "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                  "timeStamp": "1797595859",
+                  "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                  "nonce": "446",
+                  "transactionIndex": "74",
+                  "from": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+                  "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                  "value": "69000000000000000",
+                  "gas": "66411",
+                  "gasPrice": "2095836387",
+                  "input": "0x44bc937b000000000000000000000000b9b983e45316b925b08b7bb793f3000ea4845dd7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f523226980800000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25261f000000000000000000000000000000000000000000000000000000000000003b3d3a623a6263317132703861376e357476377a6b61736d306b646a6e783663657739676b75677568703038686e723a3231393335393a73746f3a300000000000",
+                  "methodId": "0x44bc937b",
+                  "functionName": "depositWithExpiry(address vault, address asset, uint256 amount, string memo, uint256 expiration) payable",
+                  "contractAddress": "",
+                  "cumulativeGasUsed": "9003399",
+                  "txreceipt_status": "1",
+                  "gasUsed": "39197",
+                  "confirmations": "1084",
+                  "isError": "0"
+                },
+                {
+                  "blockNumber": "26657150",
+                  "blockHash": "0x9b1748572f62badb3bb84e6442db2e69320500d02dfe05ce766499f2d2843ebd",
+                  "timeStamp": "1797595859",
+                  "hash": "0x68d59b3b9d56eb48644a1df1192368971d51ae9e8dd686c1a0f480ed76ac69f3",
+                  "nonce": "3690",
+                  "transactionIndex": "273",
+                  "from": "0x57091b363108f0c9155f95e2f0ab369ff5b89a0c",
+                  "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                  "value": "0",
+                  "gas": "99515",
+                  "gasPrice": "95847313",
+                  "input": "0x44bc937b000000000000000000000000fcce0e356a4bdf657c1a62c343bf965b039e517b000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000391a60b000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b25252600000000000000000000000000000000000000000000000000000000000000335345435552452b3a74686f72317635796b747479643066793667613638646a65636567656b6d3464727a6a636779776533687600000000000000000000000000",
+                  "methodId": "0x44bc937b",
+                  "functionName": "depositWithExpiry(address vault, address asset, uint256 amount, string memo, uint256 expiration) payable",
+                  "contractAddress": "",
+                  "cumulativeGasUsed": "27240153",
+                  "txreceipt_status": "1",
+                  "gasUsed": "69156",
+                  "confirmations": "1084",
+                  "isError": "0"
+                }
+              ]
+            },
+            "same_block_internal": {
+              "status": "1",
+              "message": "OK",
+              "result": [
+                {
+                  "blockNumber": "26657150",
+                  "timeStamp": "1797595859",
+                  "hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+                  "from": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+                  "to": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+                  "value": "69000000000000000",
+                  "contractAddress": "",
+                  "input": "",
+                  "type": "call",
+                  "gasUsed": "0",
+                  "gas": "2300",
+                  "traceId": "1",
+                  "isError": "0",
+                  "errCode": ""
+                }
+              ]
+            }
+          },
+          "midgard": {
+            "actions": [
+              {
+                "date": "1797595886515189777",
+                "height": "29149303",
+                "in": [
+                  {
+                    "address": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+                    "coins": [
+                      {
+                        "amount": "6900000",
+                        "asset": "ETH.ETH"
+                      }
+                    ],
+                    "txID": "D6C5FEE6EB90E6485CF672DB6E11ECCAA52BAD70F2C3CE11DBE7FED1B9862E3F"
+                  }
+                ],
+                "metadata": {
+                  "swap": {
+                    "affiliateAddress": "sto",
+                    "affiliateFee": "0",
+                    "inPriceUSD": "1429.950728863105",
+                    "isStreamingSwap": false,
+                    "liquidityFee": "44796591",
+                    "memo": "=:b:bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr:219359:sto:0",
+                    "networkFees": [
+                      {
+                        "amount": "959",
+                        "asset": "BTC.BTC"
+                      }
+                    ],
+                    "outPriceUSD": "44698.13999751334",
+                    "swapSlip": "20",
+                    "swapTarget": "219359",
+                    "txType": "swap"
+                  }
+                },
+                "out": [
+                  {
+                    "address": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+                    "coins": [
+                      {
+                        "amount": "221535",
+                        "asset": "BTC.BTC"
+                      }
+                    ],
+                    "height": "29149306",
+                    "txID": "1975EF8A785CC162F451A638F834DB43F5F0C67AAA5B3B1B728BDFC9FD5C26C6"
+                  }
+                ],
+                "pools": [
+                  "ETH.ETH",
+                  "BTC.BTC"
+                ],
+                "status": "success",
+                "type": "swap"
+              }
+            ],
+            "count": "1",
+            "meta": {
+              "nextPageToken": "291493039000000011",
+              "prevPageToken": "291493039000000011"
+            }
+          },
+          "bitcoin_tx": {
+            "txid": "1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6",
+            "version": 1,
+            "locktime": 0,
+            "vin": [
+              {
+                "txid": "2623405ede87c20ea475cbf80069a0ba18ba7009c25e3bc0fa427166db8eb8b5",
+                "vout": 1,
+                "prevout": {
+                  "scriptpubkey": "0014a6ce18399b33b4f4a620d2c615dfcb64866fb4bb",
+                  "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 a6ce18399b33b4f4a620d2c615dfcb64866fb4bb",
+                  "scriptpubkey_type": "v0_p2wpkh",
+                  "scriptpubkey_address": "bc1q5m8pswvmxw60ff3q6trpth7tvjrxld9mdl2ck2",
+                  "value": 16019445178
+                },
+                "scriptsig": "",
+                "scriptsig_asm": "",
+                "witness": [
+                  "3044022000fa111715a6b15b4b9b48b13dec0d31dce2785ede37c7627176a44a72f2534b02205632da0523b3300d6a847d0f161c5dedc27a7ba8024f905534942d62e7e6d23801",
+                  "037e98a7b92ac8b94199eb1c3522d8a4bb458d5271a7b0f4f1221e16a86a27f373"
+                ],
+                "is_coinbase": false,
+                "sequence": 4294967295
+              }
+            ],
+            "vout": [
+              {
+                "scriptpubkey": "0014504fdf4e8b67856ec36fb365336b1971516e2397",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 504fdf4e8b67856ec36fb365336b1971516e2397",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+                "value": 221535
+              },
+              {
+                "scriptpubkey": "0014a6ce18399b33b4f4a620d2c615dfcb64866fb4bb",
+                "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 a6ce18399b33b4f4a620d2c615dfcb64866fb4bb",
+                "scriptpubkey_type": "v0_p2wpkh",
+                "scriptpubkey_address": "bc1q5m8pswvmxw60ff3q6trpth7tvjrxld9mdl2ck2",
+                "value": 16019222643
+              },
+              {
+                "scriptpubkey": "6a444f55543a44364335464545364542393045363438354346363732444236453131454343414135324241443730463243334345313144424537464544314239383632453346",
+                "scriptpubkey_asm": "OP_RETURN OP_PUSHBYTES_68 4f55543a44364335464545364542393045363438354346363732444236453131454343414135324241443730463243334345313144424537464544314239383632453346",
+                "scriptpubkey_type": "op_return",
+                "value": 0
+              }
+            ],
+            "size": 301,
+            "weight": 877,
+            "sigops": 1,
+            "fee": 1000,
+            "status": {
+              "confirmed": true,
+              "block_height": 980670,
+              "block_hash": "000000000000000000017decfb689c5b581fc16986be29d15c6d70c88581fa0d",
+              "block_time": 1797596669
+            }
+          }
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "t_ms": 6090,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_result",
+      "data": {
+        "step": 2,
+        "call_id": "call-52a88d8a-b063-4144-b2d9-26272c5726b8-1",
+        "tool": "check_thorchain_swap",
+        "ok": true,
+        "summary": "Verified THORChain swap: 0.069 ETH \u2192 221,535 sat BTC (bc1q2p\u20268hnr, tx 1975ef8a78\u2026:0).",
+        "ev_ids": [
+          "EV-03"
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "t_ms": 10429,
+      "case_id": "live-thorchain_swap",
+      "type": "thought",
+      "data": {
+        "step": 3,
+        "text": "Midgard and Mempool.space verified a completed ETH to BTC swap. I\u2019ll add that cross-chain edge as a fact and close the seed nodes."
+      }
+    },
+    {
+      "seq": 15,
+      "t_ms": 10429,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_call",
+      "data": {
+        "step": 3,
+        "call_id": "call-748c1314-9b5d-4459-8ffc-1cf1f02d368b-2",
+        "tool": "update_graph",
+        "args": {
+          "ops": [
+            {
+              "op": "link",
+              "ev_id": "EV-03",
+              "kind": "fact",
+              "note": "Verified THORChain ETH -> BTC swap: 0.069 ETH inbound matched to confirmed Bitcoin output"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "role": "seed",
+              "status": "done",
+              "note": "Deposited 0.069 ETH that completed a verified THORChain swap to BTC"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "role": "bridge",
+              "status": "done",
+              "note": "THORChain Router v4 received and internally forwarded the deposit"
+            },
+            {
+              "op": "node",
+              "node_id": "btc:bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+              "role": "suspect",
+              "status": "open",
+              "note": "Verified Bitcoin destination of the THORChain swap; no further BTC tracing in scope"
+            },
+            {
+              "op": "node",
+              "node_id": "1:0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "role": "hop",
+              "status": "done",
+              "note": "Internal recipient of the router forward of the same 0.069 ETH"
+            }
+          ]
+        },
+        "origin": "client"
+      }
+    },
+    {
+      "seq": 16,
+      "t_ms": 10430,
+      "case_id": "live-thorchain_swap",
+      "type": "graph_patch",
+      "data": {
+        "step": 3,
+        "actor": "agent",
+        "ops": [
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "chain": 1,
+              "address": "0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "role": "seed",
+              "status": "done",
+              "note": "Deposited 0.069 ETH that completed a verified THORChain swap to BTC"
+            }
+          },
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "btc:bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+              "chain": "btc",
+              "address": "bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+              "role": "suspect",
+              "status": "open",
+              "note": "Verified Bitcoin destination of the THORChain swap; no further BTC tracing in scope"
+            }
+          },
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "chain": 1,
+              "address": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "label": "THORChain Router v4",
+              "label_source": "https://etherscan.io/address/0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+              "label_tags": [
+                "bridge",
+                "cross-chain",
+                "graphsense-tagpack",
+                "thorchain"
+              ],
+              "role": "bridge",
+              "status": "done",
+              "note": "THORChain Router v4 received and internally forwarded the deposit"
+            }
+          },
+          {
+            "op": "upsert_node",
+            "node": {
+              "id": "1:0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "chain": 1,
+              "address": "0xb9b983e45316b925b08b7bb793f3000ea4845dd7",
+              "role": "hop",
+              "status": "done",
+              "note": "Internal recipient of the router forward of the same 0.069 ETH"
+            }
+          },
+          {
+            "op": "upsert_edge",
+            "edge": {
+              "id": "EV-03",
+              "from": "1:0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445",
+              "to": "btc:bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr",
+              "chain": 1,
+              "target_chain": "btc",
+              "tx_hash": "0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f",
+              "target_tx_hash": "1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6",
+              "block": 26657150,
+              "timestamp": "2026-12-18T12:24:29Z",
+              "asset": "ETH -> BTC",
+              "amount_wei": "221535",
+              "amount": "0.069 ETH \u2192 221,535 sat",
+              "kind": "fact",
+              "ev_ids": [
+                "EV-03"
+              ],
+              "note": "Verified THORChain ETH -> BTC swap: 0.069 ETH inbound matched to confirmed Bitcoin output"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seq": 17,
+      "t_ms": 10430,
+      "case_id": "live-thorchain_swap",
+      "type": "tool_result",
+      "data": {
+        "step": 3,
+        "call_id": "call-748c1314-9b5d-4459-8ffc-1cf1f02d368b-2",
+        "tool": "update_graph",
+        "ok": true,
+        "summary": "4 nodes, 1 edge",
+        "ev_ids": []
+      }
+    },
+    {
+      "seq": 18,
+      "t_ms": 22216,
+      "case_id": "live-thorchain_swap",
+      "type": "report",
+      "data": {
+        "markdown": "## Facts\n- Seed transaction `0xd6c5fee6eb90e6485cf672db6e11eccaa52bad70f2c3ce11dbe7fed1b9862e3f` (Ethereum, block 26657150, 2026-12-18T12:10:59Z) contains an outer native transfer of **0.069 ETH** (`69000000000000000` wei) from `0xc4f3ea9a57445b7909a5f825a9fdf8fa5bff3445` to `0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146`, labeled **THORChain Router v4** (tags: bridge, cross-chain, thorchain). Recipient opening balance was null [EV-01].\n- The same transaction internally forwards the same **0.069 ETH** from THORChain Router v4 to `0xb9b983e45316b925b08b7bb793f3000ea4845dd7`. That recipient\u2019s opening balance was also null [EV-02].\n- Midgard plus Mempool.space verify that this inbound deposit completed an **ETH \u2192 BTC** THORChain swap. The matched Bitcoin output is tx `1975ef8a785cc162f451a638f834db43f5f0c67aaa5b3b1b728bdfc9fd5c26c6` vout 0, address `bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr`, amount **221535 sats**. That cross-chain edge is drawn as a fact [EV-03].\n\n## Hypotheses\n- The Ethereum edges [EV-01] and [EV-02] are drawn as hypotheses with reason `unknown_balance` because both recipient opening balances were null, so an isolated-credit claim is not supported. The internal router forward does not by itself identify a customer cash-out; the verified disposition of the 0.069 ETH deposit is the Bitcoin output in [EV-03].\n\n## Open questions\n- No further tracing of `bc1q2p8a7n5tv7zkasm0kdjnx6cew9gkuguhp08hnr` was in scope, and that address has no public label in the swap evidence [EV-03].\n- The internal hop to `0xb9b983e45316b925b08b7bb793f3000ea4845dd7` was not expanded; it is consistent with router handling of the same deposit already accounted for by the verified swap [EV-02][EV-03].",
+        "citations": [
+          {
+            "ev_id": "EV-01",
+            "ok": true
+          },
+          {
+            "ev_id": "EV-02",
+            "ok": true
+          },
+          {
+            "ev_id": "EV-03",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "seq": 19,
+      "t_ms": 22247,
+      "case_id": "live-thorchain_swap",
+      "type": "case_finished",
+      "data": {
+        "status": "done",
+        "steps": 4,
+        "duration_ms": 22247,
+        "tokens": 31770,
+        "cost_usd": 0.042448
+      }
+    }
+  ]
+}

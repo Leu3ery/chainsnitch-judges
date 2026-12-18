@@ -1,0 +1,63 @@
+# GraphSense TagPack format (compatible with graphsense/graphsense-tagpacks)
+# Sourced forensic attributions for Ethereum (ETH) and Avalanche C-Chain (AVAX).
+title: ChainSnitch Verified Forensic TagPack
+description: Sourced public entity attributions for reference forensic cases (GraphSense TagPack schema).
+creator: ChainSnitch
+source: https://github.com/graphsense/graphsense-tagpacks
+lastmod: "2026-12-18"
+tags:
+  - address: "0x098b716b8aaf21512996dc57eb0615e2383e2f96"
+    currency: ETH
+    label: Ronin Bridge Exploiter
+    category: exploiter
+    tags:
+      - ofac-sanctioned
+      - exploiter
+      - graphsense-tagpack
+    source: https://etherscan.io/address/0x098b716b8aaf21512996dc57eb0615e2383e2f96
+    lastmod: "2026-12-18"
+
+  - address: "0x28c6c06298d514db089934071355e5743bf21d60"
+    currency: ETH
+    label: Binance 14
+    category: exchange
+    tags:
+      - exchange
+      - binance
+      - graphsense-tagpack
+    source: https://etherscan.io/address/0x28c6c06298d514db089934071355e5743bf21d60
+    lastmod: "2026-12-18"
+
+  - address: "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146"
+    currency: ETH
+    label: THORChain Router v4
+    category: bridge
+    tags:
+      - bridge
+      - thorchain
+      - cross-chain
+      - graphsense-tagpack
+    source: https://etherscan.io/address/0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146
+    lastmod: "2026-12-18"
+
+  - address: "0xa481b139a1a654ca19d2074f174f17d7534e8cec"
+    currency: AVAX
+    label: Stars Arena Contract
+    category: protocol
+    tags:
+      - protocol
+      - stars-arena
+      - graphsense-tagpack
+    source: https://snowtrace.io/address/0xa481b139a1a654ca19d2074f174f17d7534e8cec
+    lastmod: "2026-12-18"
+
+  - address: "0xa2ebf3fcd757e9be1e58b643b6b5077d11b4ad7a"
+    currency: AVAX
+    label: Stars Arena Exploiter
+    category: exploiter
+    tags:
+      - exploiter
+      - stars-arena
+      - graphsense-tagpack
+    source: https://snowtrace.io/tx/0x4f37ffecdad598f53b8d5a2d9df98e3c00fbda4328585eb9947a412b5fe17ac5
+    lastmod: "2026-12-18"
